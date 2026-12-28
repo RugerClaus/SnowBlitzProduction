@@ -12,7 +12,7 @@ from core.state.ApplicationLayer.Entities.Player.Powers.statemanager import Play
 from core.state.ApplicationLayer.Entities.Player.Life.statemanager import PlayerLifeStateManager
 
 from application.SnowBlitz.entities.player.playermechanics import PlayerMechanics as physics
-from core.state.RuntimeLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
 
 class Player(Entity):
 
@@ -106,7 +106,9 @@ class Player(Entity):
         self.speed = physics.update_speed(self.speed_state)
 
         movement = physics.update_movement(self.move_state,self.speed)
-        self.world_x += movement / self.system.window.get_width()
+        self.x_ratio += movement / self.system.window.get_width()
+
+        self.x_ratio = max(0, min(1, self.x_ratio))
         
         physics.check_size_death(self.diam,self.life_state,self.move_state)
         physics.check_level_up(self,self.entitymanager)

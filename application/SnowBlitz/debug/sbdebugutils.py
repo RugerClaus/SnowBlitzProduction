@@ -1,5 +1,6 @@
-from core.state.RuntimeLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
 from core.state.ApplicationLayer.GameMode.state import GAME_MODE
+from core.state.ApplicationLayer.Mechanics.Season.state import SEASON_STATE
 from application.SnowBlitz.entities.type import EntityType
 from core.util.colors import *
 
@@ -14,6 +15,8 @@ class SBDebugUtils:
         self.draw_debug_reducer_lines = False
         self.draw_debug_sun_line = False
 
+        self.system.command_console.register("season",self.command)
+
         self.system.input.CommandModule.sequences["go_to_next_season"] = [self.system.input.keys.zero_key()]
         self.system.input.CommandModule.sequences["reload_maps"] = [
                     self.system.input.keys.F1_key(),
@@ -27,6 +30,24 @@ class SBDebugUtils:
                 self.system.input.keys.F1_key(),
                 self.system.input.keys.six_key()
             ]
+
+    def command(self,args):
+        if not args:
+            return
+        if self.system.control_state.is_state(DEVELOPER_MODE.ON):
+                
+            if args[0]=="set":
+                if len(args) > 2:
+                    return
+                if args[1]=="winter":
+                    self.game_object.set_season("winter")
+                    return "setting season to winter"
+                elif args[1]=="spring":
+                    self.game_object.set_season("spring")
+                elif args[1]=="summer":
+                    self.game_object.set_season("summer")
+                elif args[1]=="autumn" or args[1]=="fall":
+                    self.game_object.set_season("autumn")
 
     def toggle_debug_snowflake_lines(self):
         self.draw_debug_snowflake_lines = not self.draw_debug_snowflake_lines
@@ -90,7 +111,7 @@ class SBDebugUtils:
                 self.game_object.world.environment.day_cycle.go_to_next_season()
 
             if command == "reload_maps":
-                self.game_object.world.load_world(self.game_object.current_world)
+                self.game_object.world.load_world()
 
             if command == "toggle_terrain_grid":
                 self.game_object.world.toggle_map_grid("terrain0",red)
@@ -138,8 +159,7 @@ class SBDebugUtils:
         self.system.app_inspector["sun_tracer"] = None
 
     def update(self):
-        if self.system.control_state.is_state(DEVELOPER_MODE.ON):
-            self.register_debug_telemetry()
+        self.register_debug_telemetry()
 
     def draw(self):
         self._render_vector_lines()

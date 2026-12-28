@@ -4,7 +4,7 @@ from core.state.ApplicationLayer.Entities.Player.Powers.state import PLAYER_POWE
 from core.state.ApplicationLayer.Entities.Player.Speed.state import SPEED_STATE
 from core.state.ApplicationLayer.Game.state import GAMESTATE
 from application.SnowBlitz.entities.powerups.type import PowerUpType
-from core.state.RuntimeLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
 from application.SnowBlitz.entities.type import EntityType
 
 class PlayerMechanics:

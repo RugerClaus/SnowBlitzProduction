@@ -1,0 +1,55 @@
+{
+    "type": "game world",
+    "name": "world",
+    "cell_palette": "cells.json",
+    "maps": [
+        {
+            "file": "summerg.map",
+            "z": 20,
+            "velocity": [
+                0.0,
+                0.0
+            ],
+            "width": 32,
+            "height": 18,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": false,
+            "wrap_y": false,
+            "world_x": 0,
+            "world_y": 0
+        },
+        {
+            "file": "summergra.map",
+            "z": 21,
+            "velocity": [
+                0.0,
+                0.0
+            ],
+            "width": 128,
+            "height": 72,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": false,
+            "wrap_y": false,
+            "world_x": 0,
+            "world_y": 0
+        },
+        {
+            "file": "sandbdots.map",
+            "z": 22,
+            "velocity": [
+                0.0,
+                0.0
+            ],
+            "width": 256,
+            "height": 144,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": false,
+            "wrap_y": false,
+            "world_x": 0,
+            "world_y": 0
+        }
+    ]
+}

@@ -1,12 +1,12 @@
 import threading,webbrowser
 from core.util.colors import *
 
-from core.state.RuntimeLayer.NetworkLayer.Update.state import UPDATE_STATE
+from core.state.SystemLayer.NetworkLayer.Update.state import UPDATE_STATE
 from core.state.ApplicationLayer.GameMode.state import GAME_MODE
 from core.state.ApplicationLayer.Game.state import GAMESTATE
-from core.state.RuntimeLayer.NetworkLayer.Login.state import LOGIN_STATE
+from core.state.SystemLayer.NetworkLayer.Login.state import LOGIN_STATE
 from core.state.ApplicationLayer.Session.state import ONLINE_SESSION_STATE
-from core.state.RuntimeLayer.Audio.Music.state import MUSIC_STATE
+from core.state.SystemLayer.Audio.Music.state import MUSIC_STATE
 
 class Navigation:
 

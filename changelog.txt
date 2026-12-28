@@ -1,5 +1,4 @@
-Development version Beta 1.0.0  prerelease 3 - 2026-10-31
-- Added texture atlas system
-- Snow flakes are now actually snow flake sprites
-- Upgraded to Distant Realms version 0.8.0-alpha
-- Using Distant Realms Acclerated Window (backed by OpenGL) via a compatibility interface - can use 3D now
+Development version Beta 1.0.0 - 2026-12-31
+- Updated to Distant Realms version 0.9.0-alpha
+- Added developer commands for manually setting the season
+- Added a map for every season

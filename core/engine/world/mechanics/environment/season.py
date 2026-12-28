@@ -7,12 +7,48 @@ class Season:
     YEAR_LENGTH = 100
     SEASON_LENGTH = YEAR_LENGTH // 4
 
-    def __init__(self, dayc):
+    def __init__(self, dayc, env, initial_season="winter"):
+
         self.dayc = dayc
+        self.dayc.season = self
+        self.env = env
+
         self.state = SeasonStateManager()
 
         self.min = 0
         self.max = 0
+
+        self.manual_override = None
+
+        season_states = {
+            "winter": SEASON_STATE.WINTER,
+            "world": SEASON_STATE.SPRING,
+            "spring": SEASON_STATE.SPRING,
+            "summer": SEASON_STATE.SUMMER,
+            "autumn": SEASON_STATE.AUTUMN,
+            "fall": SEASON_STATE.AUTUMN
+        }
+
+        target = season_states.get(initial_season)
+
+        if target is None:
+            raise ValueError(
+                f"Unknown initial season: {initial_season}"
+            )
+
+        # Initialize through explicitly permitted transitions.
+        transitions = {
+            SEASON_STATE.WINTER: SEASON_STATE.SPRING,
+            SEASON_STATE.SPRING: SEASON_STATE.SUMMER,
+            SEASON_STATE.SUMMER: SEASON_STATE.AUTUMN,
+            SEASON_STATE.AUTUMN: SEASON_STATE.WINTER
+        }
+
+        while self.state.state != target:
+            current = self.state.state
+            self.state.set_state(transitions[current])
+
+        self.manual_override = initial_season
 
     def winter(self):
         self.min = -20
@@ -58,16 +94,51 @@ class Season:
             self.autumn()
 
     def update_season(self):
+
+        if self.manual_override is not None:
+            return
+
         day_of_year = self.dayc.day % self.YEAR_LENGTH
 
         if day_of_year < self.SEASON_LENGTH:
-            self.state.set_state(SEASON_STATE.WINTER)
+            new_season = SEASON_STATE.WINTER
 
         elif day_of_year < self.SEASON_LENGTH * 2:
-            self.state.set_state(SEASON_STATE.SPRING)
+            new_season = SEASON_STATE.SPRING
 
         elif day_of_year < self.SEASON_LENGTH * 3:
-            self.state.set_state(SEASON_STATE.SUMMER)
+            new_season = SEASON_STATE.SUMMER
 
         else:
-            self.state.set_state(SEASON_STATE.AUTUMN)
+            new_season = SEASON_STATE.AUTUMN
+
+        if not self.state.is_state(new_season):
+            self.state.set_state(new_season)
+
+
+    def advance_season(self):
+
+        transitions = {
+            SEASON_STATE.WINTER: SEASON_STATE.SPRING,
+            SEASON_STATE.SPRING: SEASON_STATE.SUMMER,
+            SEASON_STATE.SUMMER: SEASON_STATE.AUTUMN,
+            SEASON_STATE.AUTUMN: SEASON_STATE.WINTER
+        }
+
+        current = self.state.state
+
+        next_season = transitions.get(current)
+
+        if next_season is None:
+            return
+
+        self.state.set_state(next_season)
+
+        self.manual_override = None
+
+        print(
+            "SEASON ADVANCED:",
+            current,
+            "->",
+            next_season
+        )

@@ -177,4 +177,12 @@ class DayCycle:
         self.last_update_time = self.system.time.get_current_time()
 
     def go_to_next_season(self):
+
         self.day += 25
+
+        if self.day >= 100:
+            self.day -= 100
+            self.year += 1
+
+        if hasattr(self, "season"):
+            self.season.advance_season()

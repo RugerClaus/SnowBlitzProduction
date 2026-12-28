@@ -1,6 +1,6 @@
 from application.network.endpoints import LOGIN,REGISTER
 from core.engine.network.system_endpoints import API_KEY,VERSION
-from core.state.RuntimeLayer.NetworkLayer.Login.state import LOGIN_STATE
+from core.state.SystemLayer.NetworkLayer.Login.state import LOGIN_STATE
 
 class Authentication:
 

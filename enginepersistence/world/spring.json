@@ -1,0 +1,55 @@
+{
+    "type": "game world",
+    "name": "snowblitz_spring",
+    "cell_palette": "cells.json",
+    "maps": [
+        {
+            "file": "spring_ground.map",
+            "z": 20,
+            "velocity": [
+                0.0,
+                0.0
+            ],
+            "width": 32,
+            "height": 18,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": false,
+            "wrap_y": false,
+            "world_x": 0,
+            "world_y": 0
+        },
+        {
+            "file": "spring_grass.map",
+            "z": 21,
+            "velocity": [
+                0.0,
+                0.0
+            ],
+            "width": 128,
+            "height": 72,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": false,
+            "wrap_y": false,
+            "world_x": 0,
+            "world_y": 0
+        },
+        {
+            "file": "cloud2.map",
+            "z": 8,
+            "velocity": [
+                0.01,
+                0.0
+            ],
+            "width": 32,
+            "height": 18,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": true,
+            "wrap_y": true,
+            "world_x": 0,
+            "world_y": 0
+        }
+    ]
+}

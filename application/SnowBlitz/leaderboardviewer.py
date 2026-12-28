@@ -2,8 +2,8 @@ import threading
 from systemlogging import log_event,log_error
 from application.network.leaderboard import Leaderboard
 from core.loading.LoadingScreenManager import LoadingScreenManager
-from core.state.RuntimeLayer.NetworkLayer.Loading.state import FETCH_STATE
-from core.state.RuntimeLayer.NetworkLayer.Loading.statemanager import FetchStateManager
+from core.state.SystemLayer.NetworkLayer.Loading.state import FETCH_STATE
+from core.state.SystemLayer.NetworkLayer.Loading.statemanager import FetchStateManager
 from core.ui.widgets.scrollabletext import ScrollableText
 
 class LeaderboardViewer:
