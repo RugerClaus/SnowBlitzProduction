@@ -44,10 +44,13 @@ class SBDebugUtils:
                     return "setting season to winter"
                 elif args[1]=="spring":
                     self.game_object.set_season("spring")
+                    return "setting season to spring"
                 elif args[1]=="summer":
                     self.game_object.set_season("summer")
+                    return "setting season to summer"
                 elif args[1]=="autumn" or args[1]=="fall":
                     self.game_object.set_season("autumn")
+                    return "setting season to autumn"
 
     def toggle_debug_snowflake_lines(self):
         self.draw_debug_snowflake_lines = not self.draw_debug_snowflake_lines

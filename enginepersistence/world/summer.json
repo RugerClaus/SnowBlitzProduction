@@ -50,6 +50,22 @@
             "wrap_y": false,
             "world_x": 0,
             "world_y": 0
+        },
+        {
+            "file": "cloud1.map",
+            "z": 10,
+            "velocity": [
+                0.04,
+                0.0
+            ],
+            "width": 16,
+            "height": 9,
+            "camera_follow_x": false,
+            "camera_follow_y": false,
+            "wrap_x": true,
+            "wrap_y": true,
+            "world_x": 0,
+            "world_y": 0
         }
     ]
 }

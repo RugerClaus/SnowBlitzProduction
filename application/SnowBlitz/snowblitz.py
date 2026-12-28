@@ -115,9 +115,6 @@ class SnowBlitz:
         if new_world != self.current_season:
             self.current_season = new_world
 
-            print(f"SEASON CHANGED: {new_world}")
-            print(f"LOADING WORLD: {new_world}")
-
             self.world.world_name = new_world
             self.world.load_world()
 
@@ -209,12 +206,6 @@ class SnowBlitz:
 
         self.load_world()
 
-        print(
-            "SEASON AFTER WORLD LOAD:",
-            self.world.environment.season.state.state
-        )
-
-
     def load_world(self):
         previous_day = 0
         previous_year = 0
@@ -228,13 +219,7 @@ class SnowBlitz:
             previous_time = old_cycle.current_time
 
         self.world = World(self.system, self.current_season)
-        print("WORLD IDENTIFIER:", self.current_season)
         self.world.start_environment()
-
-        print(
-            "SEASON AFTER INITIALIZATION:",
-            self.world.environment.season.state.state
-        )
 
         if previous_time is not None:
             new_cycle = self.world.environment.day_cycle

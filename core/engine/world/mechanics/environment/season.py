@@ -1,3 +1,4 @@
+from systemlogging import log_event
 from core.state.ApplicationLayer.Mechanics.Season.state import SEASON_STATE
 from core.state.ApplicationLayer.Mechanics.Season.statemanager import SeasonStateManager
 
@@ -22,7 +23,6 @@ class Season:
 
         season_states = {
             "winter": SEASON_STATE.WINTER,
-            "world": SEASON_STATE.SPRING,
             "spring": SEASON_STATE.SPRING,
             "summer": SEASON_STATE.SUMMER,
             "autumn": SEASON_STATE.AUTUMN,
@@ -136,9 +136,6 @@ class Season:
 
         self.manual_override = None
 
-        print(
-            "SEASON ADVANCED:",
-            current,
-            "->",
-            next_season
+        log_event(
+            f"SEASON ADVANCED: {current} -> {next_season}"
         )
