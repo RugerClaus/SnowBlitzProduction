@@ -1,7 +1,10 @@
 import argparse
+import os
 from core.engine.runtime import Runtime
 from core.engine.system import System
 from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
+
+os.environ["PYOPENGL_PLATFORM"] = "glx"
 
 def main():
     parser = argparse.ArgumentParser(description="Application Startup")
