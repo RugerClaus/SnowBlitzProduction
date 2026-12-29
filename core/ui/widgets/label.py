@@ -2,11 +2,11 @@ from core.ui.type import WIDGET
 from core.ui.element import UIElement
 from core.util.colors import white
 class Label(UIElement):
-    def __init__(self, system, id, text, font_size=60, position=(0.5, 0.1),color=white):
-        super().__init__(position=position)
+    def __init__(self, system, id, text, font_size=30, position=(0.5, 0.1),color=white):
+        self.type = WIDGET.LABEL
+        super().__init__(self.type,position=position)
         self.system = system
         self.id = id
-        self.type = WIDGET.LABEL
         self.text = text
         self.font_size = font_size
         self.x_ratio, self.y_ratio = position
