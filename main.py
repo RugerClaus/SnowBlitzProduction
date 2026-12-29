@@ -5,8 +5,6 @@ from core.engine.runtime import Runtime
 from core.engine.system import System
 from core.state.SystemLayer.DevTools.DeveloperMode.state import DEVELOPER_MODE
 
-
-
 def main():
     parser = argparse.ArgumentParser(description="Application Startup")
     
