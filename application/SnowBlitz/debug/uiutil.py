@@ -54,24 +54,28 @@ class UI_Utility:
                         child.text = "None"
 
     def display_username(self):
-        if (self.distant_realms.ui_controller.active_name == "main_menu"
-            or self.distant_realms.ui_controller.active_name == "update_available_menu" 
-            ):
+        if self.distant_realms.ui_controller.active_name in (
+            "main_menu",
+            "update_available_menu"
+        ):
             username = str(self.distant_realms.application.user.username)
 
             for child in self.get_elements():
                 if child.id == "username_greet":
-                    child.text = username
+                    child.set_text(username)
+
 
     def display_score(self):
-            if (self.distant_realms.ui_controller.active_name == "main_menu"
-                or self.distant_realms.ui_controller.active_name == "update_available_menu" 
-                ):
-                score = str(self.distant_realms.application.user.high_score)
-                if score:    
-                    for child in self.get_elements():
-                        if child.id == "score_value":
-                            child.text = score
+        if self.distant_realms.ui_controller.active_name in (
+            "main_menu",
+            "update_available_menu"
+        ):
+            score = str(self.distant_realms.application.user.high_score)
+
+            for child in self.get_elements():
+                if child.id == "score_value":
+                    child.set_text(score)
+
 
     def display_login_suggestion(self):
         if (self.distant_realms.ui_controller.active_name == "main_menu"

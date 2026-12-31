@@ -51,7 +51,7 @@ class Application:
 
     def init_main(self):
         self.navigation.app_main_menu()
-    
+
     def handle_event(self, event, command=None):
         if not self.snow_blitz:
             if not self.system.control_state.is_state(DEVELOPER_MODE.ON):
