@@ -1,8 +1,8 @@
 import platform
 
 config = {
-    "TITLE": "Snow Blitz",
-    "VERSION": "1.0.0-beta",
+    "TITLE": "Snow Blitz prerelease",
+    "VERSION": "1.1.0-beta",
     "FRAMEWORK VERSION": "0.9.0-alpha",
     "OS": platform.system(),
     "OSV": platform.version(),
