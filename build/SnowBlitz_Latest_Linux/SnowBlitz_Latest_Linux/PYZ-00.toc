@@ -1,0 +1,2 @@
+('/home/rugerclaus/SnowBlitzProduction/build/SnowBlitz_Latest_Linux/SnowBlitz_Latest_Linux/PYZ-00.pyz',
+ [])
