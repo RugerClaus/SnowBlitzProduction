@@ -1,4 +1,2 @@
-Development version Beta 1.0.0 - 2026-12-31
-- Updated to Distant Realms version 0.9.0-alpha
-- Added developer commands for manually setting the season
-- Added a map for every season
+Development version Beta 1.0.1 - 2027-01-XX
+- Upgraded to Distant Realms version 0.9.1-alpha
